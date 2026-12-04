@@ -1,0 +1,75 @@
+-- Better Upgrade Tooltips Patch 1.0.0 by Expand
+-- Patch for "Better Upgrade Tooltips" v1.1.1 by Verdatim25 (does nothing without that mod).
+-- That mod takes the item for its upgrade stat lines only from the workbench window and from item tooltips. At a
+-- technician (ui_inventory repair mode) it used the last item seen elsewhere, or none: weapon lines showed another
+-- item's numbers and armor lines crashed ("attempt to perform arithmetic on local 'value' (a string value)": its
+-- armor functions return nil for a missing item, which it turns into ""). Its stat functions are looked up by name
+-- on every tooltip build, so we wrap them: they get the item shown in the technician window, and nil becomes 0.
+
+local TAG = "[BUTPatch]"
+
+-- its stat functions that take (change, section, obj_id)
+local FUNCS = {
+	"zoom_cam_disp_to_recoil_change",
+	"bullet_speed_to_bullet_speed",
+	"shock_protection_to_percent_change",
+	"burn_protection_to_percent_change",
+	"chemical_burn_protection_to_percent_change",
+	"telepatic_protection_to_percent_change",
+	"wound_protection_to_percent_change",
+	"radiation_protection_to_percent_change",
+	"fire_wound_protection_to_percent_change",
+}
+
+-- the item in the technician's upgrade view, or nil when that view isn't open
+local function tech_item()
+	local gui = ui_inventory and ui_inventory.GUI
+	local upgr = gui and gui.mode == "repair" and gui.upgr
+	local id = upgr and upgr.id
+	if not (id and gui:IsShown()) then
+		return nil
+	end
+	return level.object_by_id(id)
+end
+
+local function wrap(orig)
+	return function(change, sec, id, ...)
+		local obj = tech_item()
+		if obj then
+			sec, id = obj:section(), obj:id()
+		end
+		local r1, r2 = orig(change, sec, id, ...)
+		if r1 == nil then
+			r1 = 0
+		end
+		return r1, r2
+	end
+end
+
+local installed = false
+
+function on_game_start()
+	if installed then
+		return
+	end
+	installed = true
+	local but = better_upgrade_tooltips
+	if type(but) ~= "table" then
+		printf("%s Better Upgrade Tooltips not found, patch does nothing", TAG)
+		return
+	end
+	local n = 0
+	for _, name in ipairs(FUNCS) do
+		local f = but[name]
+		if type(f) == "function" then
+			but[name] = wrap(f)
+			n = n + 1
+		else
+			printf("%s ! Better Upgrade Tooltips: %s not found (other version?), not patched", TAG, name)
+		end
+	end
+	if not (ui_inventory and ui_inventory.UIInventory) then
+		printf("%s ! ui_inventory not found, patch can't see the technician window", TAG)
+	end
+	printf("%s %s of %s functions wrapped", TAG, n, #FUNCS)
+end
