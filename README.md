@@ -3,7 +3,7 @@
 Patch for [Better Upgrade Tooltips](https://github.com/Verdatim25/Better-Upgrade-Tooltips-For-Stalker-GAMMA) v1.1.1
 by Verdatim25, for S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. By Expand.
 
-**[Download](https://github.com/expand0501/better-upgrade-tooltips-patch/releases/latest)**
+**[Download](https://github.com/expand0501/better-upgrade-tooltips-patch/releases)**
 
 ## What it fixes
 
