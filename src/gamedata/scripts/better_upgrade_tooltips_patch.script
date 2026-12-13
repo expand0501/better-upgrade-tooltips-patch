@@ -1,5 +1,6 @@
--- Better Upgrade Tooltips Patch 1.0.0 by Expand
--- Patch for "Better Upgrade Tooltips" v1.1.1 by Verdatim25 (does nothing without that mod).
+-- Better Upgrade Tooltips Patch 1.1.0 by Expand
+-- Patch for "Better Upgrade Tooltips" by Verdatim25, release v1.1.1 and the "gamma" branch G.A.M.M.A. installs
+-- (does nothing without that mod).
 -- That mod takes the item for its upgrade stat lines only from the workbench window and from item tooltips. At a
 -- technician (ui_inventory repair mode) it used the last item seen elsewhere, or none: weapon lines showed another
 -- item's numbers and armor lines crashed ("attempt to perform arithmetic on local 'value' (a string value)": its
@@ -8,7 +9,7 @@
 
 local TAG = "[BUTPatch]"
 
--- its stat functions that take (change, section, obj_id)
+-- its stat functions that take (change, section, obj_id) and return nil for a missing item
 local FUNCS = {
 	"zoom_cam_disp_to_recoil_change",
 	"bullet_speed_to_bullet_speed",
@@ -46,6 +47,26 @@ local function wrap(orig)
 	end
 end
 
+-- The "gamma" branch keeps the last item in script globals and uses them outside its stat functions too (installed
+-- upgrades, "final" values), so set them before the whole tooltip line. v1.1.1 keeps file locals: the writes are
+-- unused there. Its durability function sets durability_increase only when it finds the item, then does
+-- arithmetic with it: preset 0.
+local function wrap_property(but)
+	local orig = inventory_upgrades and inventory_upgrades.property_functor_a
+	if type(orig) ~= "function" then
+		printf("%s ! inventory_upgrades.property_functor_a not found, not patched", TAG)
+		return
+	end
+	inventory_upgrades.property_functor_a = function(...)
+		but.durability_increase = 0
+		local obj = tech_item()
+		if obj then
+			but.selected_obj_section, but.selected_obj_id = obj:section(), obj:id()
+		end
+		return orig(...)
+	end
+end
+
 local installed = false
 
 function on_game_start()
@@ -58,6 +79,8 @@ function on_game_start()
 		printf("%s Better Upgrade Tooltips not found, patch does nothing", TAG)
 		return
 	end
+	-- after the lookup above: loading that mod's script is what replaces property_functor_a
+	wrap_property(but)
 	local n = 0
 	for _, name in ipairs(FUNCS) do
 		local f = but[name]

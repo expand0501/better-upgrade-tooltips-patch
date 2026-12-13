@@ -1,18 +1,20 @@
-Better Upgrade Tooltips Patch 1.0.0 от Expand
+Better Upgrade Tooltips Patch 1.1.0 от Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 ЧТО ДЕЛАЕТ
-Исправляет "Better Upgrade Tooltips" v1.1.1 от Verdatim25 у техников.
+Исправляет "Better Upgrade Tooltips" от Verdatim25 у техников.
 Этот мод берёт предмет для строк характеристик улучшений только из верстака и из подсказок предметов.
 В окне улучшений у техника он брал последний предмет, на который вы смотрели в другом месте, или никакой:
 - строки улучшений оружия показывали числа другого предмета,
 - строки улучшений брони (защита, радиация) могли вызвать вылет игры
-  ("attempt to perform arithmetic on local 'value' (a string value)").
+  ("attempt to perform arithmetic on local 'value' (a string value)"),
+- строки улучшений прочности могли вызвать вылет игры
+  ("attempt to perform arithmetic on global 'durability_increase'").
 С патчем строки характеристик берут предмет из окна техника. Если предмет вообще не найден, строка
 показывает 0 вместо вылета (и у верстака тоже).
 
 ТРЕБОВАНИЯ
-- Better Upgrade Tooltips v1.1.1 от Verdatim25 (без него патч ничего не делает).
+- Better Upgrade Tooltips от Verdatim25: версия, которую ставит G.A.M.M.A., или v1.1.1 (без него патч ничего не делает).
 - Техники, которые ставят улучшения: например "Technician Repairs by Expand" (в G.A.M.M.A. улучшения у
   техников отключены).
 - Настроек MCM нет.
@@ -22,4 +24,5 @@ Better Upgrade Tooltips Patch 1.0.0 от Expand
 прохождения: патч ничего не сохраняет и меняет только числа в подсказках.
 
 ИСТОРИЯ
+1.1.0 - поддержка версии Better Upgrade Tooltips, которую ставит G.A.M.M.A.; исправлен вылет на улучшениях прочности
 1.0.0 - первый релиз (был опцией установщика Technician Repairs 1.2.0)
