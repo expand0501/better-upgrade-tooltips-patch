@@ -21,5 +21,5 @@ readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Log tag `[BUTPatch]`
 - Cost: tooltip text is rebuilt only when the hovered upgrade changes (`UIInfoUpgr:Update`), a few lookups per line.
 
 ## Open items
-- Not tested in game.
+- 1.1.0 confirmed in game by Expand (2026-12-13).
 - A newer Better Upgrade Tooltips may rename the functions: the patch logs each missing one.
